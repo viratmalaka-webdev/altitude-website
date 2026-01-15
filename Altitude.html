@@ -1,0 +1,190 @@
+
+<!-- saved from url=(0072)file:///C:/Users/Admin/Desktop/index.html/Aviation%20gear%20website.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALTITUDE | Aviation Essentials</title>
+
+  <link href="./Altitude_files/css2" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#050608;
+      --card:#0c0f14;
+      --accent:#00c2ff;
+      --muted:#9aa4b2;
+      --white:#ffffff;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+
+    body{
+      background:radial-gradient(circle at top,#0b1320,#050608 60%);
+      color:var(--white);
+      overflow-x:hidden;
+    }
+
+    /* NAV */
+    nav{
+      position:fixed;top:0;width:100%;z-index:1000;
+      display:flex;justify-content:space-between;align-items:center;
+      padding:20px 8vw;
+      backdrop-filter:blur(16px);
+      background:rgba(5,6,8,.7);
+    }
+
+    nav h1{font-weight:800;letter-spacing:3px;font-size:1.3rem}
+
+    nav .actions span{
+      margin-left:26px;cursor:pointer;color:var(--muted);
+      transition:.3s
+    }
+    nav .actions span:hover{color:var(--accent)}
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;flex-direction:column;justify-content:center;
+      padding:0 8vw;
+      animation:fadeUp 1.2s ease
+    }
+
+    .hero h2{
+      font-size:clamp(2.8rem,6vw,5rem);
+      font-weight:800;line-height:1.1
+    }
+
+    .hero h2 span{color:var(--accent)}
+
+    .hero p{
+      margin-top:20px;max-width:600px;
+      color:var(--muted);font-size:1.1rem
+    }
+
+    .cta{
+      margin-top:40px;display:inline-block;
+      padding:16px 38px;border:1px solid var(--accent);
+      border-radius:40px;text-decoration:none;color:var(--white);
+      transition:.4s
+    }
+    .cta:hover{background:var(--accent);color:#000;box-shadow:0 0 40px rgba(0,194,255,.4)}
+
+    section{padding:120px 8vw}
+
+    h3{font-size:2.4rem;margin-bottom:40px}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:40px
+    }
+
+    .card{
+      background:linear-gradient(180deg,#0f1420,#07090d);
+      border-radius:22px;padding:28px;position:relative;
+      transition:.6s;cursor:pointer
+    }
+
+    .card:hover{transform:translateY(-14px) scale(1.02)}
+
+    .card::after{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(circle at top,rgba(0,194,255,.2),transparent 60%);
+      opacity:0;transition:.6s;border-radius:22px
+    }
+    .card:hover::after{opacity:1}
+
+    .card h4{margin-bottom:8px}
+    .card p{color:var(--muted);font-size:.95rem}
+
+    .fav{position:absolute;top:18px;right:18px;font-size:1.2rem}
+
+    .future{text-align:center;background:linear-gradient(135deg,#060b12,#030407)}
+
+    .future p{max-width:700px;margin:20px auto;color:var(--muted)}
+
+    footer{padding:40px;text-align:center;color:var(--muted);font-size:.85rem}
+
+    /* MODALS */
+    .overlay{
+      position:fixed;inset:0;background:rgba(0,0,0,.8);
+      display:none;align-items:center;justify-content:center;z-index:2000
+    }
+
+    .panel{
+      background:#0b0f16;padding:40px;border-radius:22px;width:90%;max-width:420px
+    }
+
+    input{width:100%;padding:14px;margin-top:14px;border-radius:10px;border:none}
+
+    button{margin-top:20px;width:100%;padding:14px;border:none;border-radius:30px;background:var(--accent);font-weight:700;cursor:pointer}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <h1>ALTITUDE</h1>
+  <div class="actions">
+    <span onclick="openPanel(&#39;search&#39;)">&#128269;</span>
+    <span onclick="openPanel(&#39;fav&#39;)">&#10084;&#65039;</span>
+    <span onclick="openPanel(&#39;cart&#39;)">&#128722;</span>
+    <span onclick="openPanel(&#39;login&#39;)">&#128100;</span>
+  </div>
+</nav>
+
+<div class="hero">
+  <h2>Built for those who<br><span>command the sky</span></h2>
+  <p>Premium aviation essentials designed for pilots and aviation students. Minimal. Functional. Elite.</p>
+  <a class="cta" href="file:///C:/Users/Admin/Desktop/index.html/Aviation%20gear%20website.html#new">New Arrivals</a>
+</div>
+
+<section id="new">
+  <h3>New Arrivals</h3>
+  <div class="grid">
+    <div class="card" onclick="addCart(&#39;Pilot Hoodie&#39;)">
+      <div class="fav" onclick="event.stopPropagation();addFav(&#39;Pilot Hoodie&#39;)">&#10084;&#65039;</div>
+      <h4>Pilot Hoodie</h4>
+      <p>Cockpit-safe thermal apparel</p>
+    </div>
+    <div class="card" onclick="addCart(&#39;Flight Bag&#39;)">
+      <div class="fav" onclick="event.stopPropagation();addFav(&#39;Flight Bag&#39;)">&#10084;&#65039;</div>
+      <h4>Flight Bag</h4>
+      <p>Durable minimal carry</p>
+    </div>
+  </div>
+</section>
+
+<section class="future">
+  <h3>Upcoming Drops</h3>
+  <p>Limited releases engineered for real pilots. Get notified before launch.</p>
+  <button onclick="openPanel(&#39;notify&#39;)">Notify Me</button>
+</section>
+
+<footer>© 2026 ALTITUDE Aviation Essentials — Discipline defines us</footer>
+
+<!-- PANELS -->
+<div id="login" class="overlay"><div class="panel"><h3>Login</h3><input placeholder="Email"><input placeholder="Password"><button>Login</button></div></div>
+<div id="cart" class="overlay"><div class="panel"><h3>Cart</h3><div id="cartItems"></div></div></div>
+<div id="fav" class="overlay"><div class="panel"><h3>Favourites</h3><div id="favItems"></div></div></div>
+<div id="search" class="overlay"><div class="panel"><h3>Search</h3><input placeholder="Search products"></div></div>
+<div id="notify" class="overlay"><div class="panel"><h3>Notify Me</h3><input placeholder="Email"><button>Notify</button></div></div>
+
+<script>
+  let cart=[],fav=[];
+  function openPanel(id){document.getElementById(id).style.display='flex'}
+  document.querySelectorAll('.overlay').forEach(o=>o.onclick=e=>{if(e.target===o)o.style.display='none'})
+
+  function addCart(item){cart.push(item);render()}
+  function addFav(item){fav.push(item);render()}
+
+  function render(){
+    cartItems.innerHTML=cart.map(i=>`<p>${i}</p>`).join('');
+    favItems.innerHTML=fav.map(i=>`<p>${i}</p>`).join('');
+  }
+</script>
+
+
+
+</body></html>
